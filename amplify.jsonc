@@ -1,0 +1,22 @@
+{
+  "name": "health-passport",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npx @aws-amplifygen3/adapter-nextjs",
+    "output_directory": ".amplify"
+  },
+  "backend": {
+    "auth": {
+      // Working name; the final product name is still to be decided.
+      "appName": "Health Passport",
+      "emailAndPassword": {
+        "enabled": true,
+        "minPasswordLength": 10
+      }
+    }
+  }
+}
