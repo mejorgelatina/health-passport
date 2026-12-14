@@ -74,7 +74,7 @@ export function PassportView({ sections, lang, order }: { sections: PassportSect
                   <ul className="space-y-2 text-sm">
                     {list.map((m, i) => (
                       <li key={i}>
-                        <span className="font-semibold">{m.name}</span> {m.dose && <span>· {m.dose}</span>}
+                        <span className="font-semibold">{m.name}</span> {(typeof m.dose === 'string' ? m.dose : pick(m.dose, lang)) && <span>· {typeof m.dose === 'string' ? m.dose : pick(m.dose, lang)}</span>}
                         <span className="text-slate-600"> · {[pick(m.frequency, lang), m.times.join(', '), code(m.route, lang), pick(m.instructions, lang)].filter(Boolean).join(' · ')}</span>
                       </li>
                     ))}

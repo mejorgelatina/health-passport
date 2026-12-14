@@ -32,7 +32,7 @@ export type PassportSections = {
     notes: Bi
   }
   allergies?: { substance: Bi; reaction: Bi; severity: string }[]
-  medications?: { name: string; dose: string; frequency: Bi; times: string[]; route: string; instructions: Bi }[]
+  medications?: { name: string; dose: Bi | string; frequency: Bi; times: string[]; route: string; instructions: Bi }[]
   conditions?: { name: Bi; since: string; status: string; notes: Bi }[]
   surgeries?: { procedure: Bi; performed_on: string | null; facility: string; notes: Bi }[]
   emergency_contacts?: { name: string; relationship: Bi; phone: string; email: string; language: Lang }[]
@@ -152,7 +152,7 @@ export function translatableTexts(record: HealthRecord): Record<string, string> 
   }
   add('profile.notes', record.profile?.notes)
   record.allergies.forEach((a) => (add(`allergies.${a.id}.substance`, a.substance), add(`allergies.${a.id}.reaction`, a.reaction)))
-  record.medications.filter((m) => m.active).forEach((m) => (add(`medications.${m.id}.frequency`, m.frequency), add(`medications.${m.id}.instructions`, m.instructions)))
+  record.medications.filter((m) => m.active).forEach((m) => (add(`medications.${m.id}.dose`, m.dose), add(`medications.${m.id}.frequency`, m.frequency), add(`medications.${m.id}.instructions`, m.instructions)))
   record.conditions.forEach((c) => (add(`conditions.${c.id}.name`, c.name), add(`conditions.${c.id}.notes`, c.notes)))
   record.surgeries.forEach((s) => (add(`surgeries.${s.id}.procedure`, s.procedure), add(`surgeries.${s.id}.notes`, s.notes)))
   record.emergency_contacts.forEach((c) => add(`emergency_contacts.${c.id}.relationship`, c.relationship))
@@ -193,7 +193,7 @@ export function buildContent(record: HealthRecord, source: Lang, translations: R
         .filter((m) => m.active)
         .map((m) => ({
           name: m.name,
-          dose: m.dose,
+          dose: bi(`medications.${m.id}.dose`, m.dose),
           frequency: bi(`medications.${m.id}.frequency`, m.frequency),
           times: m.times,
           route: m.route,

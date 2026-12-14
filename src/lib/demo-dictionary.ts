@@ -7,6 +7,8 @@ export const DEMO_PAIRS: [en: string, es: string][] = [
   ['Hives and swelling', 'Urticaria e hinchazón'],
   ['Skin rash', 'Sarpullido en la piel'],
   ['Penicillin', 'Penicilina'],
+  ['1 tablet', '1 tableta'],
+  ['1 capsule', '1 cápsula'],
   ['Latex', 'Látex'],
   ['Once a day', 'Una vez al día'],
   ['Twice a day', 'Dos veces al día'],
@@ -36,5 +38,10 @@ const toEs = new Map(DEMO_PAIRS.map(([en, es]) => [en.trim().toLowerCase(), es])
 const toEn = new Map(DEMO_PAIRS.map(([en, es]) => [es.trim().toLowerCase(), en]))
 
 export function demoTranslate(text: string, to: 'en' | 'es'): string | undefined {
-  return (to === 'es' ? toEs : toEn).get(text.trim().toLowerCase())
+  const map = to === 'es' ? toEs : toEn
+  const whole = map.get(text.trim().toLowerCase())
+  if (whole) return whole
+  // "Every 8 hours · For 5 days": translate each part, only if every part is known.
+  const parts = text.split(' · ').map((part) => map.get(part.trim().toLowerCase()))
+  return parts.length > 1 && parts.every(Boolean) ? parts.join(' · ') : undefined
 }
