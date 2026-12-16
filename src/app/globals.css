@@ -52,6 +52,9 @@ body {
   .no-print {
     display: none !important;
   }
+  .print-only {
+    display: flex !important;
+  }
   body {
     background: white;
   }
