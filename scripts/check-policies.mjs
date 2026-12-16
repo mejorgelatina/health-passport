@@ -44,6 +44,15 @@ r = await A.client.from('medications').insert({ name: 'Lisinopril 10 mg', times:
 check('A adds a medication', !r.error, show(r))
 r = await A.client.from('emergency_contacts').insert({ name: 'Contact A', phone: '+1 555 0100' }).select('id')
 check('A adds an emergency contact', !r.error, show(r))
+r = await A.client.from('visit_understandings').insert({ title: 'Test visit', doc_type: 'medical_note', structured: { en: { what_happened: 'x' } } }).select('id')
+check('A saves a visit understanding', !r.error && r.data?.length === 1, show(r))
+const visitId = r.data?.[0]?.id
+r = await B.client.from('visit_understandings').select('id').eq('id', visitId)
+check('B cannot read A’s visit understanding', !r.error && r.data.length === 0, show(r))
+r = await B.client.from('visit_understandings').insert({ owner_id: A.id, title: 'forged', doc_type: 'medical_note' })
+check('B cannot insert a visit understanding owned by A', Boolean(r.error), show(r))
+r = await anon.from('visit_understandings').select('id')
+check('signed-out visitor reads no visit understandings', Boolean(r.error) || r.data.length === 0, show(r))
 
 r = await B.client.from('allergies').select('id').eq('id', allergyId)
 check('B cannot read A’s allergy', !r.error && r.data.length === 0, show(r))
@@ -175,6 +184,10 @@ if (appUrl) {
   check('AI translate works in demo mode (no paid call)', res.status === 200 && json.demo === true && json.translations?.a === 'Penicilina', JSON.stringify(json).slice(0, 200))
   res = await post('/api/ai/labs', { image: 'x' }, A.token)
   check('AI labs rejects a non-image', res.status === 400, String(res.status))
+  res = await post('/api/ai/understand', { image: 'x' }, A.token)
+  check('AI understand rejects a non-image', res.status === 400, String(res.status))
+  res = await post('/api/ai/understand', { image: 'x' })
+  check('AI understand refuses a signed-out caller (401)', res.status === 401, String(res.status))
   for (const path of ['/', '/clinic', '/app', '/login', `/e/${link.token}`]) {
     const page = await fetch(`${appUrl}${path}`)
     check(`page ${path} answers 200`, page.status === 200, String(page.status))

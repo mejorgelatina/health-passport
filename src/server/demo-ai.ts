@@ -111,6 +111,60 @@ export function demoConsult(notes: string, answers: Record<string, unknown>) {
   return { demo: true, en: summary, es: summary, urgent: false, urgent_message_en: '', urgent_message_es: '' }
 }
 
+export function demoUnderstand() {
+  const en = {
+    what_happened:
+      'Your cardiologist reviewed your recent labs and clinical progress. Your blood pressure is responding well to treatment (128/82 mmHg). Your cholesterol improved but has not reached the target yet.',
+    what_changed: [
+      'Blood pressure improved from 138/88 to 128/82 mmHg — within a good range.',
+      'LDL cholesterol improved from 137 to 118 mg/dL — still above the target of 100 mg/dL.',
+      'Vitamin D is low (22 ng/mL) — a new supplement was added.',
+    ],
+    medication_changes: [
+      'Losartan 50mg — no change, continue as prescribed.',
+      'Metformin 500mg — no change, continue as prescribed.',
+      'Vitamin D3 2000 IU — NEW. Take once daily.',
+    ],
+    action_items: [
+      'Start Vitamin D3 2000 IU daily.',
+      'Increase daily walking to at least 8,000 steps.',
+      'Follow a low-sodium diet (less than 2g per day).',
+    ],
+    whats_next: 'Return in 3 months, or sooner if blood pressure exceeds 140/90.',
+    questions_to_ask: [
+      'How long until my LDL should reach the 100 mg/dL target?',
+      'What is the best time of day to take Vitamin D3?',
+      'Should I monitor my blood pressure at home, and how often?',
+    ],
+  }
+  const es = {
+    what_happened:
+      'Su cardiólogo revisó sus análisis y su progreso clínico. Su presión arterial responde bien al tratamiento (128/82 mmHg). Su colesterol mejoró pero aún no llega a la meta.',
+    what_changed: [
+      'La presión arterial mejoró de 138/88 a 128/82 mmHg — dentro de un buen rango.',
+      'El colesterol LDL mejoró de 137 a 118 mg/dL — aún arriba de la meta de 100 mg/dL.',
+      'La vitamina D está baja (22 ng/mL) — se agregó un suplemento nuevo.',
+    ],
+    medication_changes: [
+      'Losartán 50mg — sin cambio, continuar como está recetado.',
+      'Metformina 500mg — sin cambio, continuar como está recetado.',
+      'Vitamina D3 2000 UI — NUEVO. Tomar una vez al día.',
+    ],
+    action_items: [
+      'Empezar Vitamina D3 2000 UI al día.',
+      'Aumentar la caminata diaria a por lo menos 8,000 pasos.',
+      'Seguir una dieta baja en sodio (menos de 2g al día).',
+    ],
+    whats_next: 'Regresar en 3 meses, o antes si la presión supera 140/90.',
+    questions_to_ask: [
+      '¿Cuánto falta para que mi LDL llegue a la meta de 100 mg/dL?',
+      '¿Cuál es el mejor momento del día para tomar la Vitamina D3?',
+      '¿Debo monitorear mi presión en casa, y con qué frecuencia?',
+    ],
+  }
+  return { demo: true, readable: true, doc_type: 'prescription' as const, title: 'Cardiology follow-up (demo)', date: '2026-07-10', en, es, warnings: [] }
+}
+
 /** Translates the demo data's known sentences; returns the others untranslated, listed in `missing`. */
 export function demoTranslateAll(texts: Record<string, string>, to: L) {
   const translations: Record<string, string> = {}

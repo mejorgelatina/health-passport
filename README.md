@@ -9,8 +9,9 @@ A bilingual (English ↔ Spanish) personal health record and **health passport**
 **Patient**
 - **Health profile:** allergies, medications, conditions, surgeries, blood type and emergency contacts.
 - **Prescription photo → medications.** The app proposes the name, dose, frequency and a schedule. The patient checks every line against the paper and confirms it. Nothing is saved automatically.
-- **Lab report photo → plain words.** Each value is compared only with the range printed on the report and explained simply in EN and ES. This is never a diagnosis.
+- **Lab report photo → plain words.** Each value is compared only with the range printed on the report and explained simply in EN and ES. This is never a diagnosis. The saved list shows how many results are outside range, abnormal ones first.
 - **Prepare my visit:** the patient writes how they feel and gets an ordered summary for the doctor in EN and ES. It organizes the patient's words; it does not interpret them.
+- **Understand my visit:** photograph a prescription, note, lab order, discharge summary or referral to see it organized in EN and ES — what happened, what changed, medication changes, what to do, what's next and questions to ask. It organizes only what the document says; it never adds a diagnosis or a reason for a change that isn't written.
 - **Health passport:** a bilingual snapshot of the record. The other language is translated, then **reviewed by the patient** before it is published.
 - **Share by QR:** each link shows only the sections the patient picks, can expire, logs every opening, and can be switched off at any time.
 - **Emergency QR:** the patient chooses what it shows. Scanning it alerts the emergency contacts (recorded in the app; delivery is simulated in this demo).
