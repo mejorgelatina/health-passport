@@ -84,9 +84,27 @@ export function ShareLinks({ kind, hasPassport }: { kind: 'passport' | 'emergenc
 
   const toggleField = (key: SectionKey) => setFields((list) => (list.includes(key) ? list.filter((k) => k !== key) : [...list, key]))
   const isLive = (l: Link) => l.active && !l.revoked_at && (!l.expires_at || new Date(l.expires_at) > new Date())
+  const printableLink = kind === 'emergency' ? links?.find(isLive) : undefined
 
   return (
     <div className="space-y-6">
+      {printableLink && (
+        <div className="print-only hidden">
+          <div className="mx-auto flex w-[85mm] flex-col items-center gap-3 rounded-2xl border-2 border-slate-900 p-4 text-center">
+            <p className="text-sm font-black uppercase tracking-wide">
+              {tr('Scan in case of emergency', 'Escanee en caso de emergencia')}
+            </p>
+            <Qr value={shareUrl(printableLink.kind, printableLink.token)} size={160} label={tr('Emergency QR code', 'Código QR de emergencia')} />
+            <p className="text-xs font-semibold">
+              {tr('This is an important medical document. Please handle it with care.', 'Este es un documento médico importante. Por favor trátelo con cuidado.')}
+            </p>
+            <p className="text-[10px] text-slate-600">
+              {tr('Carry this card in your wallet or ID holder.', 'Lleve esta tarjeta en su cartera o portadocumentos.')}
+            </p>
+          </div>
+        </div>
+      )}
+      <div className={kind === 'emergency' ? 'no-print space-y-6' : 'space-y-6'}>
       {!hasPassport && (
         <Notice tone="warn">
           {tr('Publish your passport first: links show the sections of your latest published passport.', 'Primero publique su pasaporte: los enlaces muestran las secciones de su último pasaporte publicado.')}
@@ -201,6 +219,7 @@ export function ShareLinks({ kind, hasPassport }: { kind: 'passport' | 'emergenc
           })
         )}
       </section>
+      </div>
     </div>
   )
 }

@@ -81,13 +81,31 @@ export default function LabsPage() {
       <div className="space-y-6">
         <LabScan onSaved={load} />
         <section className="card">
-          <h2 className="font-bold">{tr('Saved results', 'Resultados guardados')}</h2>
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="font-bold">{tr('Saved results', 'Resultados guardados')}</h2>
+            {labs && labs.length > 0 && <LabsSummary labs={labs} />}
+          </div>
           <div className="mt-3">
-            {labs === null ? <Spinner /> : labs.length === 0 ? <Empty>{tr('No lab results yet.', 'Aún no hay resultados.')}</Empty> : <LabTable labs={labs} onDelete={remove} />}
+            {labs === null ? <Spinner /> : labs.length === 0 ? <Empty>{tr('No lab results yet.', 'Aún no hay resultados.')}</Empty> : (
+              <LabTable labs={[...labs].sort((a, b) => Number(a.flag === 'normal') - Number(b.flag === 'normal'))} onDelete={remove} />
+            )}
           </div>
         </section>
       </div>
     </>
+  )
+}
+
+/** "3 of 5 results outside range" / "All results in range", counted across the saved list. */
+function LabsSummary({ labs }: { labs: Lab[] }) {
+  const { tr } = useLang()
+  const outOfRange = labs.filter((l) => l.flag !== 'normal' && l.flag !== 'unknown').length
+  return (
+    <p className="text-sm font-semibold text-slate-700">
+      {outOfRange === 0
+        ? tr('All results in range', 'Todos los resultados en rango')
+        : tr(`${outOfRange} of ${labs.length} outside range`, `${outOfRange} de ${labs.length} fuera de rango`)}
+    </p>
   )
 }
 
