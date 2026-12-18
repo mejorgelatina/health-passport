@@ -4,8 +4,9 @@
 
 El nombre es **Puerto**, con el recurso gráfico "puertO" (la O comparte la
 identidad visual con farmaOs, la marca madre). Ícono: línea de pulso/EKG
-dentro de un círculo, en el azul de farmaOs (#0E6AF2) — ver
-`/mnt/project-files/branding/logo-v7-pulse-compass.png` y
+dentro de un círculo, en el azul de farmaOs (#0E6AF2), con una línea de agua
+sutil debajo (guiño náutico de "puerto", heredado de la idea original de
+Faro) — ver `/mnt/project-files/branding/logo-v9-puerto.png` y
 `src/app/icon.png`.
 
 Metáfora: puerto = punto de entrada seguro, refugio — encaja con cruzar la
