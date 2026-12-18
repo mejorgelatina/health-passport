@@ -4,7 +4,7 @@ The video must say **#AWSAmplifyCompetition** out loud and on screen. Every pers
 
 | Time | On screen | Voice-over |
 |---|---|---|
-| 0:00–0:15 | Landing page, EN | "Sarah lives in Texas and needs surgery she can't afford at home. In Mexico the price is right, but her records are in English and the team speaks Spanish. This is *Health Passport*, built with the AWS Amplify agent skill for #AWSAmplifyCompetition." |
+| 0:00–0:15 | Landing page, EN | "Sarah lives in Texas and needs surgery she can't afford at home. In Mexico the price is right, but her records are in English and the team speaks Spanish. This is *Puerto*, built with the AWS Amplify agent skill for #AWSAmplifyCompetition." |
 | 0:15–0:35 | `/clinic` → *Abdominoplasty* | "She picks an all-inclusive package: surgeon, anesthesiologist, operating room, hotel and transport. One price, one request. The group and the prices here are demo data." |
 | 0:35–1:00 | `/app/medications` → photo of a prescription → editable rows → "I checked every line" | "She photographs her prescription. The app proposes the medication, dose and schedule, flags what was hard to read, and saves nothing until she confirms every line." |
 | 1:00–1:20 | `/app/labs` → lab photo → explanations | "Her lab report is explained in plain words, compared only with the ranges printed on it. It never gives a diagnosis; it reminds her to review the results with her doctor." |

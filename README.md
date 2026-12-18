@@ -1,4 +1,4 @@
-# Health Passport *(working name)*
+# Puerto *(formerly "Health Passport", working name)*
 
 A bilingual (English ↔ Spanish) personal health record and **health passport** for patients who travel for care, plus the medical group's side that receives them. Built for the AWS **Amplify Your Ideas** hackathon with the AWS Amplify agent skill.
 

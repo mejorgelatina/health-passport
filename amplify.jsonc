@@ -11,8 +11,8 @@
   },
   "backend": {
     "auth": {
-      // Working name; the final product name is still to be decided.
-      "appName": "Health Passport",
+      // Product name decided 2026-12-18: Puerto (see docs/NAMING.md).
+      "appName": "Puerto",
       "emailAndPassword": {
         "enabled": true,
         "minPasswordLength": 10
