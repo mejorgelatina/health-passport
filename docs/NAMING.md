@@ -1,6 +1,27 @@
-# Nombre del producto — lluvia de ideas
+# Nombre del producto
 
-El nombre actual, **Health Passport**, es provisional. Para cambiarlo basta con editar `src/lib/brand.ts` (y `appName` en `amplify.jsonc`).
+## Decisión (2026-12-18)
+
+El nombre es **Puerto**, con el recurso gráfico "puertO" (la O comparte la
+identidad visual con farmaOs, la marca madre). Ícono: línea de pulso/EKG
+dentro de un círculo, en el azul de farmaOs (#0E6AF2) — ver
+`/mnt/project-files/branding/logo-v7-pulse-compass.png` y
+`src/app/icon.png`.
+
+Metáfora: puerto = punto de entrada seguro, refugio — encaja con cruzar la
+frontera para atenderte. Se descartaron antes **Faro/farO** (choque real de
+marca: "Faro Health", healthtech de EE. UU. con $20M de General Catalyst) y
+**"O" sola** (invendible: sin dominio, sin marca registrable, no se busca).
+Reserva conocida: "puerto" no es palabra inglesa independiente (solo se
+reconoce vía "Puerto Rico"), a diferencia de "Faro" que sonaba bien sin
+traducción.
+
+Pendiente, sin verificar: marcas en IMPI/USPTO, dominios, nombres en tiendas
+de apps.
+
+## Lluvia de ideas (histórico, antes de decidir)
+
+El nombre anterior, **Health Passport**, era provisional. Para cambiarlo basta con editar `src/lib/brand.ts` (y `appName` en `amplify.jsonc`).
 
 ## Qué buscamos
 

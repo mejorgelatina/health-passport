@@ -12,7 +12,7 @@ We wanted to make one thing that both sides can trust: a **health passport** the
 
 ## What we built
 
-**Health Passport** *(working name)* has two sides.
+**Puerto** has two sides.
 
 **The patient side** starts with a simple health profile: allergies, medications, conditions, surgeries, blood type and emergency contacts. On top of it sit three helpers:
 
