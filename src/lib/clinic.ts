@@ -19,6 +19,22 @@ export type Package = {
 
 export const PACKAGE_COLUMNS = 'id, slug, specialty, title_en, title_es, summary_en, summary_es, includes_en, includes_es, nights, price_usd, is_demo'
 
+export type Doctor = {
+  id: number
+  slug: string
+  display_name: string
+  specialty: string
+  credential_label: string
+  certifications_en: string[]
+  certifications_es: string[]
+  bio_en: string
+  bio_es: string
+  photo_url: string
+  is_demo: boolean
+}
+
+export const DOCTOR_COLUMNS = 'id, slug, display_name, specialty, credential_label, certifications_en, certifications_es, bio_en, bio_es, photo_url, is_demo'
+
 export const SPECIALTY: Record<string, Bi> = {
   plastic_surgery: { en: 'Plastic & reconstructive surgery', es: 'Cirugía plástica y reconstructiva' },
   orthopedics: { en: 'Orthopedics', es: 'Ortopedia' },
