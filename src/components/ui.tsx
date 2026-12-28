@@ -44,11 +44,13 @@ const PATIENT_NAV: { href: string; en: string; es: string }[] = [
   { href: '/app/medications', en: 'Medications', es: 'Medicamentos' },
   { href: '/app/labs', en: 'Labs', es: 'Análisis' },
   { href: '/app/consult', en: 'Visit prep', es: 'Consulta' },
+  { href: '/app/symptoms', en: 'Symptom log', es: 'Mis síntomas' },
   { href: '/app/visit-summary', en: 'Understand my visit', es: 'Entender mi consulta' },
   { href: '/app/passport', en: 'Passport', es: 'Pasaporte' },
   { href: '/app/emergency', en: 'Emergency QR', es: 'QR de emergencia' },
   { href: '/app/diet', en: 'Diet', es: 'Dieta' },
   { href: '/app/trips', en: 'My trips', es: 'Mis viajes' },
+  { href: '/app/recovery', en: 'Where to find it', es: 'Dónde encontrarlo' },
 ]
 
 export function AppHeader({ area = 'patient' }: { area?: 'patient' | 'staff' | 'public' }) {

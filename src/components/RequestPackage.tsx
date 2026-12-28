@@ -6,7 +6,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { Field, Notice, Spinner } from './ui'
 import { useAuth } from '@/lib/auth'
 import { backend, errorMessage } from '@/lib/backend'
-import { PACKAGE_COLUMNS, type Package } from '@/lib/clinic'
+import { DOCTOR_COLUMNS, PACKAGE_COLUMNS, type Doctor, type Package } from '@/lib/clinic'
 import { formatDateTime, formatMoney, useLang } from '@/lib/i18n'
 import { latestPassport, SECTION_KEYS, SECTION_LABEL, type PassportContent, type SectionKey } from '@/lib/passport'
 
@@ -15,6 +15,8 @@ export function RequestPackage({ slug }: { slug: string }) {
   const { user, checking } = useAuth()
   const router = useRouter()
   const [pkg, setPkg] = useState<Package | null | undefined>(undefined)
+  const [doctors, setDoctors] = useState<Doctor[] | null>(null)
+  const [doctorId, setDoctorId] = useState<number | null>(null)
   const [passport, setPassport] = useState<{ content: PassportContent; created_at: string } | null | undefined>(undefined)
   const [fields, setFields] = useState<SectionKey[]>(SECTION_KEYS)
   const [start, setStart] = useState('')
@@ -34,6 +36,19 @@ export function RequestPackage({ slug }: { slug: string }) {
   }, [slug])
 
   useEffect(() => {
+    if (!pkg) return
+    backend()
+      .from('package_doctors')
+      .select(`doctors ( ${DOCTOR_COLUMNS} )`)
+      .eq('package_id', pkg.id)
+      .then(({ data }) => {
+        const list = ((data ?? []) as unknown as { doctors: Doctor }[]).map((row) => row.doctors).filter(Boolean)
+        setDoctors(list)
+        if (list.length === 1) setDoctorId(list[0].id)
+      })
+  }, [pkg])
+
+  useEffect(() => {
     if (user) latestPassport().then(setPassport, () => setPassport(null))
   }, [user])
 
@@ -47,6 +62,7 @@ export function RequestPackage({ slug }: { slug: string }) {
       .from('package_requests')
       .insert({
         package_id: pkg.id,
+        doctor_id: doctorId,
         preferred_start: start || null,
         travelers: Number(travelers),
         message: message.trim().slice(0, 2000),
@@ -71,6 +87,37 @@ export function RequestPackage({ slug }: { slug: string }) {
           {(lang === 'es' ? pkg.includes_es : pkg.includes_en).map((i) => <li key={i}>✓ {i}</li>)}
         </ul>
         <p className="mt-4 text-2xl font-extrabold">{formatMoney(Number(pkg.price_usd), lang)} <span className="text-sm font-normal text-slate-500">USD · {tr('demo price', 'precio demo')}</span></p>
+
+        <div className="mt-6 border-t border-slate-200 pt-4">
+          <h2 className="label mb-2">{tr('Doctors who perform this procedure', 'Doctores que realizan este procedimiento')}</h2>
+          {doctors === null ? (
+            <Spinner />
+          ) : doctors.length === 0 ? (
+            <p className="text-sm text-slate-500">{tr('No doctor assigned to this package yet.', 'Aún no hay un doctor asignado a este paquete.')}</p>
+          ) : (
+            <ul className="space-y-2">
+              {doctors.map((d) => (
+                <li key={d.id}>
+                  <label className={`block cursor-pointer rounded-xl border p-3 text-sm ${doctorId === d.id ? 'border-brand-500 bg-brand-50' : 'border-slate-200'}`}>
+                    <span className="flex items-start gap-2">
+                      <input type="radio" name="doctor" className="mt-1" checked={doctorId === d.id} onChange={() => setDoctorId(d.id)} />
+                      <span>
+                        <span className="flex items-center gap-2 font-semibold">
+                          {d.display_name}
+                          {d.is_demo && <span className="demo-badge">{tr('demo', 'demo')}</span>}
+                        </span>
+                        {d.credential_label && <span className="block text-xs text-slate-500">{d.credential_label}</span>}
+                        <ul className="mt-1 list-inside list-disc text-xs text-slate-600">
+                          {(lang === 'es' ? d.certifications_es : d.certifications_en).map((c) => <li key={c}>{c}</li>)}
+                        </ul>
+                      </span>
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       </section>
 
       <section className="card">
@@ -122,8 +169,13 @@ export function RequestPackage({ slug }: { slug: string }) {
               <input type="checkbox" className="mt-1" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
               {tr('I agree to share the selected sections with this medical group’s team.', 'Acepto compartir las secciones elegidas con el equipo de este grupo médico.')}
             </label>
+            {doctors !== null && doctors.length > 0 && !doctorId && (
+              <Notice tone="warn">{tr('Choose a doctor above before sending your request.', 'Elija un doctor arriba antes de enviar su solicitud.')}</Notice>
+            )}
             {error && <Notice tone="error">{error}</Notice>}
-            <button className="btn" disabled={!consent || busy}>{busy ? tr('Sending…', 'Enviando…') : tr('Send request', 'Enviar solicitud')}</button>
+            <button className="btn" disabled={!consent || busy || (doctors !== null && doctors.length > 0 && !doctorId)}>
+              {busy ? tr('Sending…', 'Enviando…') : tr('Send request', 'Enviar solicitud')}
+            </button>
           </form>
         )}
       </section>

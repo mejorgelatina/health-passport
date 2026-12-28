@@ -62,3 +62,11 @@ export function formatDateTime(value: string | null | undefined, lang: Lang): st
 export function formatMoney(value: number, lang: Lang): string {
   return new Intl.NumberFormat(lang === 'es' ? 'es-MX' : 'en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(value)
 }
+
+export function formatCurrency(value: number, currency: 'MXN' | 'USD', lang: Lang): string {
+  return new Intl.NumberFormat(lang === 'es' ? 'es-MX' : 'en-US', { style: 'currency', currency, maximumFractionDigits: 0 }).format(value)
+}
+
+// Approximate, for reference only — not a live rate. Update by hand until this
+// is wired to a real FX source; never present it as a live quote.
+export const APPROX_MXN_PER_USD = 18.5

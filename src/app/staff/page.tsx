@@ -23,6 +23,7 @@ type Request = {
   passport_snapshot: PassportContent & { published_at?: string }
   created_at: string
   packages: { title_en: string; title_es: string } | null
+  doctors: { display_name: string } | null
 }
 type Appointment = { id: number; request_id: number; scheduled_for: string; location: string; care_team: { role: string; name: string }[]; farmaos_ref: string; notes: string }
 type Postop = { id: number; request_id: number; content: PostopContent; created_at: string }
@@ -48,7 +49,7 @@ export default function StaffPage() {
   const load = useCallback(async () => {
     const db = backend()
     const [r, a, p] = await Promise.all([
-      db.from('package_requests').select('id, owner_id, status, preferred_start, travelers, message, patient_language, passport_snapshot, created_at, packages(title_en, title_es)').order('created_at', { ascending: false }).limit(100),
+      db.from('package_requests').select('id, owner_id, status, preferred_start, travelers, message, patient_language, passport_snapshot, created_at, packages(title_en, title_es), doctors(display_name)').order('created_at', { ascending: false }).limit(100),
       db.from('clinic_appointments').select('id, request_id, scheduled_for, location, care_team, farmaos_ref, notes').order('scheduled_for'),
       db.from('postop_summaries').select('id, request_id, content, created_at').order('created_at', { ascending: false }),
     ])
@@ -131,6 +132,7 @@ export default function StaffPage() {
                     <p className="text-sm text-slate-600">
                       {(lang === 'es' ? current.packages?.title_es : current.packages?.title_en) ?? '—'} · {current.travelers} {tr('traveler(s)', 'viajero(s)')}
                       {current.preferred_start && ` · ${tr('preferred start', 'inicio preferido')} ${formatDate(current.preferred_start, lang)}`}
+                      {current.doctors?.display_name && ` · ${tr('doctor chosen', 'doctor elegido')}: ${current.doctors.display_name}`}
                     </p>
                   </div>
                   <label className="text-sm">

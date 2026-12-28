@@ -8,9 +8,10 @@ import { BRAND } from '@/lib/brand'
 import { PACKAGE_COLUMNS, SPECIALTY, type Package } from '@/lib/clinic'
 import { formatMoney, useLang } from '@/lib/i18n'
 
-// Public page of the (fictional) medical group. No doctor's name or personal data
-// appears here: the team is described by role only. Texts are reviewed before any
-// real publication; prices are fictional and marked as demo.
+// Public page of the (fictional) medical group. Doctors are shown on the package
+// detail page (RequestPackage), marked demo until the real team confirms their
+// names/credentials for publication. Texts are reviewed before any real
+// publication; prices are fictional and marked as demo.
 
 export default function ClinicPage() {
   const { tr, lang } = useLang()
