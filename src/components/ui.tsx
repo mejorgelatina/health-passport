@@ -49,6 +49,7 @@ const PATIENT_NAV: { href: string; en: string; es: string }[] = [
   { href: '/app/emergency', en: 'Emergency QR', es: 'QR de emergencia' },
   { href: '/app/diet', en: 'Diet', es: 'Dieta' },
   { href: '/app/trips', en: 'My trips', es: 'Mis viajes' },
+  { href: '/app/recovery', en: 'Where to find it', es: 'Dónde encontrarlo' },
 ]
 
 export function AppHeader({ area = 'patient' }: { area?: 'patient' | 'staff' | 'public' }) {
