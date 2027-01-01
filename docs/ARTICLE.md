@@ -1,6 +1,6 @@
 # Building a bilingual health passport with the AWS Amplify agent skill
 
-*Draft for the AWS "Amplify Your Ideas" hackathon. #AWSAmplifyCompetition*
+*Built for the AWS "Amplify Your Ideas" hackathon. #AWSAmplifyCompetition*
 
 ## The problem
 
@@ -40,6 +40,22 @@ Health apps earn trust by what they refuse to do.
 - **The patient controls the QR.** They choose what it shows and can revoke it at any time.
 - **Photos are never stored.**
 - **Demo data only.** The demo uses synthetic data only: a made-up patient, a fictional medical group, and prices marked "demo".
+
+## The "aha" moment
+
+It showed up while building the emergency QR, not the flashy AI features. The first version let any signed-in user read any passport section if they had the link, because the handler ran as a normal authenticated query. The moment we moved that one path behind `open_shared_card()`, a single `security definer` function that checks the token itself instead of trusting a row-level policy written for *logged-in* users, the rest of the sharing model fell into place: revoking becomes one column flip, logging becomes one insert inside the same function, and a signed-out phone scanning a card at 2 a.m. never has to "log in" to see what it's allowed to see. That's the moment this stopped being a CRUD app with a sharing feature bolted on, and became an app where sharing itself is the product.
+
+## A tip worth passing on
+
+`aws amplifygen3 deploy` runs your `migrations/*.sql` files in order, each in its own transaction, **before** it builds the site — you don't psql into anything by hand. That's in the Amplify docs, but it's easy to miss if you're used to Supabase or Prisma migrations running as a separate step. Read `docs.aws.amazon.com/amplify/latest/userguide/backend-data.html` once before your first deploy; it saves you from writing your own migration runner.
+
+## Lessons learned
+
+The hardest bug here never touched our code. Three deploys to the `preview` environment failed with `OUTPUT_DIRECTORY_NOT_FOUND`, and the real message was buried one level down: "Routing rules contain 1 rule(s) the edge would not serve." The Next.js adapter (`@aws-amplifygen3/adapter-nextjs`) bundles every statically-prerendered page's raw artifact filenames into one combined routing rule, with its own internal safety cap at 4,000 characters — but the Amplify edge rejects that same rule well below that, at a threshold it doesn't publish. Two rounds of "make the rule a little shorter" (2,314 → 2,000 characters) still failed, because there was never a confirmed-good baseline to shrink toward. The fix that actually worked wasn't a smaller number: it was removing the assumption entirely. Every `/app/*` page already fetched its real data client-side after a login check, so none of them needed to be statically prerendered at all. Switching all twelve to `export const dynamic = 'force-dynamic'` dropped the rule to 495 characters — real margin, not a guess. The lesson: when a platform enforces an undocumented limit, stop narrowing toward it and remove the thing that's hitting it.
+
+## Running cost
+
+In demo mode (the default) the app costs **$0** to run: `AI_MODE` stays unset, so every AI route — prescription reading, lab explanations, translation, visit prep — returns a clearly labeled fixed demo answer and never calls a model. Hosting itself sits on Amplify's free tier (Next.js compute, the managed Postgres instance, and the PostgREST data API). The only paid path is opt-in: setting `AI_MODE=bedrock` routes those same four features through Amazon Bedrock, billed per call, with a 40-call-per-user-per-day quota enforced in Postgres as a hard backstop against runaway cost.
 
 ## What's next
 
